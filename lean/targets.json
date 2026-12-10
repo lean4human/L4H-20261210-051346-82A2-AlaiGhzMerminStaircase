@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-051346-82A2-AlaiGhzMerminStaircase",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 3$, let $R(n)=2^{\\lfloor(n-1)/2\\rfloor}$ be the Mermin violation ratio and let $s(n)=(R(n)+1)/(2R(n))$ be the classical satisfiability fraction given in the conjecture. Prove that the exact minimum $F_{\\min}(n)$ of the surrendered fraction of measurement independence over all faithful local deterministic models of the $n$-party GHZ–Mermin correlations satisfies\n\n$$\nF_{\\min}(n)=\\frac{R(n)}{2(R(n)+1)}=\\frac{1}{4s(n)},\\qquad F_{\\min}(n)s(n)=\\frac14.\n$$\n\nThe minimum must be attained by a faithful model and must be a lower bound for every faithful model.",
+          "title": "Alai’s Staircase Conjecture for faithful GHZ–Mermin measurement dependence",
+          "value": "The staircase quantifies how much measurement independence a local deterministic model must surrender to reproduce the full GHZ–Mermin correlations and all their proper marginals at each party count."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 3$，令 $R(n)=2^{\\lfloor(n-1)/2\\rfloor}$ 为 Mermin 违背比，令 $s(n)=(R(n)+1)/(2R(n))$ 为猜想给出的经典可满足比例。证明，在所有忠实再现 $n$ 方 GHZ–Mermin 关联的局域确定性模型中，所放弃的测量独立性份额的精确最小值 $F_{\\min}(n)$ 满足\n\n$$\nF_{\\min}(n)=\\frac{R(n)}{2(R(n)+1)}=\\frac{1}{4s(n)},\\qquad F_{\\min}(n)s(n)=\\frac14.\n$$\n\n必须存在一个达到该值的忠实模型，且每个忠实模型的份额均不小于该值。",
+          "title": "忠实 GHZ–Mermin 模型测量依赖度的 Alai 阶梯猜想",
+          "value": "阶梯公式精确给出在各方数下，局域确定性模型为再现 GHZ–Mermin 全关联及所有真子集的边缘统计，至少必须放弃多少测量独立性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Aaron Alai"
+        ],
+        "locator": "Section IX, Conjecture 1 (Staircase), equation (5), PDF p. 4.",
+        "path": "README.md",
+        "prior_credit": "Alai certifies the exact values for 3 ≤ n ≤ 13 in Table I of arXiv:2608.00124v1. TrureTuring proves equation (5), attainment, and the lower bound for all n ≥ 3 in D5.S3.QuantumBounds.MerminMeasurementDependence.AlaiStaircase.result at 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+        "revision": "e5707f09ef25bd12a0ebfa7a9f93f86a8b41eeaf",
+        "sha256": "d6540ad1b5c5eb4eb9073e5edc895fd3e28ce9b015c0f49246af7c30f53b2c45"
+      },
+      "state": "preparing",
+      "target_digest": "fc615c1ee5e003f20c1bb08d954599e7aded3d2dab3136161a5827296460a7f9"
+    }
+  }
 }
