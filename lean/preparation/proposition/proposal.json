@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 3$, let $R(n)=2^{\\lfloor(n-1)/2\\rfloor}$ be the Mermin violation ratio and let $s(n)=(R(n)+1)/(2R(n))$ be the classical satisfiability fraction given in the conjecture.",
+      "id": "party-count-and-constants",
+      "lean_fragment": "def AlaiGhzMermin.ratio (n : ℕ) : ℕ := 2 ^ ((n - 1) / 2)\n\nnoncomputable def AlaiGhzMermin.classicalS (n : ℕ) : ℝ :=\n  ((AlaiGhzMermin.ratio n : ℝ) + 1) / (2 * (AlaiGhzMermin.ratio n : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $[n]=\\{1,\\ldots,n\\}$. The allowed setting strings $x\\in\\{X,Y\\}^n$ have an even number $w(x)$ of $Y$ entries. A deterministic strategy $\\lambda$ specifies an $X$ answer and a $Y$ answer in $\\{-1,+1\\}$ for each party, with $4^n$ such tables in total. Write $a_i(x_i,\\lambda)$ for party $i$'s prescribed answer to its local setting $x_i$.",
+      "id": "settings-and-strategies",
+      "lean_fragment": "abbrev AlaiGhzMermin.Setting (n : ℕ) :=\n  {x : Fin n → Bool // hammingDist x (fun _ => false) % 2 = 0}\n\n/-- A predetermined pair of X and Y outcomes for every party. -/\nabbrev AlaiGhzMermin.Strategy (n : ℕ) := Fin n → Bool × Bool\n\nnoncomputable def AlaiGhzMermin.boolSign (b : Bool) : ℝ := if b then -1 else 1\n\nnoncomputable def AlaiGhzMermin.target {n : ℕ} (x : AlaiGhzMermin.Setting n) : ℝ :=\n  AlaiGhzMermin.boolSign (decide ((hammingDist x.1 (fun _ => false) / 2) % 2 = 1))\n\ndef AlaiGhzMermin.responseBit {n : ℕ} (lambda : AlaiGhzMermin.Strategy n)\n    (x : AlaiGhzMermin.Setting n) (i : Fin n) : Bool :=\n  if x.1 i then (lambda i).2 else (lambda i).1\n\nnoncomputable def AlaiGhzMermin.response {n : ℕ} (lambda : AlaiGhzMermin.Strategy n)\n    (x : AlaiGhzMermin.Setting n) (I : Finset (Fin n)) : ℝ :=\n  ∏ i ∈ I, AlaiGhzMermin.boolSign (AlaiGhzMermin.responseBit lambda x i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A model assigns each allowed $x$ a probability mass function $\\rho_x(\\lambda)\\ge 0$ with $\\sum_\\lambda \\rho_x(\\lambda)=1$.",
+      "id": "conditional-probabilities",
+      "lean_fragment": "def AlaiGhzMermin.IsDensity {n : ℕ}\n    (rho : AlaiGhzMermin.Setting n → AlaiGhzMermin.Strategy n → ℝ) : Prop :=\n  (∀ x lambda, 0 ≤ rho x lambda) ∧ (∀ x, ∑ lambda, rho x lambda = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Faithfulness requires that for every allowed $x$ the full correlator $\\sum_\\lambda \\rho_x(\\lambda)\\prod_{i\\in[n]}a_i(x_i,\\lambda)$ equals $(-1)^{w(x)/2}$.",
+      "id": "full-ghz-correlator",
+      "lean_fragment": "AlaiGhzMermin.IsDensity rho ∧\n  (∀ x, AlaiGhzMermin.correlator rho x Finset.univ = AlaiGhzMermin.target x) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every nonempty proper subset $I\\subsetneq[n]$, the correlator $\\sum_\\lambda \\rho_x(\\lambda)\\prod_{i\\in I}a_i(x_i,\\lambda)$ must be zero.",
+      "id": "proper-subset-correlators",
+      "lean_fragment": "(∀ x I, I.Nonempty → I ≠ Finset.univ → AlaiGhzMermin.correlator rho x I = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nF(\\rho)=\\frac12\\max_{x,x'}\\sum_\\lambda |\\rho_x(\\lambda)-\\rho_{x'}(\\lambda)|,\n$$\n\nwhere the maximum ranges over all pairs of allowed settings.",
+      "id": "surrendered-fraction",
+      "lean_fragment": "noncomputable def AlaiGhzMermin.M {n : ℕ}\n    (rho : AlaiGhzMermin.Setting n → AlaiGhzMermin.Strategy n → ℝ) : ℝ :=\n  sSup (Set.range fun xy : AlaiGhzMermin.Setting n × AlaiGhzMermin.Setting n =>\n    ∑ lambda, |rho xy.1 lambda - rho xy.2 lambda|)\n\nnoncomputable def AlaiGhzMermin.F {n : ℕ}\n    (rho : AlaiGhzMermin.Setting n → AlaiGhzMermin.Strategy n → ℝ) : ℝ :=\n  AlaiGhzMermin.M rho / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nF_{\\min}(n)=\\frac{R(n)}{2(R(n)+1)}=\\frac{1}{4s(n)},\\qquad F_{\\min}(n)s(n)=\\frac14.\n$$",
+      "id": "staircase-equalities",
+      "lean_fragment": "def AlaiGhzMermin.attainableF (n : ℕ) : Set ℝ :=\n  {z | ∃ rho : AlaiGhzMermin.Setting n → AlaiGhzMermin.Strategy n → ℝ,\n    AlaiGhzMermin.Faithful rho ∧ AlaiGhzMermin.F rho = z}\n\nnoncomputable def AlaiGhzMermin.Fmin (n : ℕ) : ℝ := sInf (AlaiGhzMermin.attainableF n)\n\n/-- Alai, arXiv:2608.00124v1, Conjecture 1, equation (5) on PDF page 4. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n →\n    AlaiGhzMermin.Fmin n = (AlaiGhzMermin.ratio n : ℝ) / (2 * ((AlaiGhzMermin.ratio n : ℝ) + 1)) ∧\n    AlaiGhzMermin.Fmin n = 1 / (4 * AlaiGhzMermin.classicalS n) ∧\n    AlaiGhzMermin.Fmin n * AlaiGhzMermin.classicalS n = 1 / 4 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The minimum must be attained by a faithful model",
+      "id": "attainment",
+      "lean_fragment": "(∃ rho : AlaiGhzMermin.Setting n → AlaiGhzMermin.Strategy n → ℝ,\n      AlaiGhzMermin.Faithful rho ∧ AlaiGhzMermin.F rho = AlaiGhzMermin.Fmin n) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "must be a lower bound for every faithful model.",
+      "id": "universal-lower-bound",
+      "lean_fragment": "(∀ rho : AlaiGhzMermin.Setting n → AlaiGhzMermin.Strategy n → ℝ,\n      AlaiGhzMermin.Faithful rho → AlaiGhzMermin.Fmin n ≤ AlaiGhzMermin.F rho)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e5707f09ef25bd12a0ebfa7a9f93f86a8b41eeaf",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states all three identities in equation (5) for every party count at least three. It gives an attaining faithful model and a lower bound for every faithful model.",
+      "credit": "Aaron Alai posed Conjecture 1 in arXiv:2608.00124v1, Section IX, and certified the exact values through thirteen parties. The pinned TrureTuring declaration AlaiStaircase.result proves the full stated range.",
+      "motivation": "The conjecture quantifies the least measurement independence a local deterministic model must surrender to reproduce the GHZ–Mermin full correlations and the vanishing proper-subset correlations.",
+      "statement": "For every integer $n\\ge 3$, let $R(n)=2^{\\lfloor(n-1)/2\\rfloor}$ be the Mermin violation ratio and let $s(n)=(R(n)+1)/(2R(n))$ be the classical satisfiability fraction given in the conjecture. Prove that the exact minimum $F_{\\min}(n)$ of the surrendered fraction of measurement independence over all faithful local deterministic models of the $n$-party GHZ–Mermin correlations satisfies\n\n$$\nF_{\\min}(n)=\\frac{R(n)}{2(R(n)+1)}=\\frac{1}{4s(n)},\\qquad F_{\\min}(n)s(n)=\\frac14.\n$$\n\nThe minimum must be attained by a faithful model and must be a lower bound for every faithful model.",
+      "title": "Alai’s Staircase Conjecture for faithful GHZ–Mermin measurement dependence"
+    },
+    "zh": {
+      "contribution": "冻结命题对每个至少为三的方数保留式 (5) 的三个等式，并要求存在达到最小值的忠实模型，同时对任意忠实模型给出同一下界。",
+      "credit": "Aaron Alai 在 arXiv:2608.00124v1 第 IX 节提出猜想 1，并精确认证了三至十三方的值。TrureTuring 的固定声明 AlaiStaircase.result 证明该命题的全范围。",
+      "motivation": "此猜想量化局域确定性模型为了同时再现 GHZ–Mermin 全关联及各非空真子集的零关联，至少需要放弃多少测量独立性。",
+      "statement": "对每个整数 $n\\ge 3$，令 $R(n)=2^{\\lfloor(n-1)/2\\rfloor}$ 为 Mermin 违背比，令 $s(n)=(R(n)+1)/(2R(n))$ 为猜想给出的经典可满足比例。证明，在所有忠实再现 $n$ 方 GHZ–Mermin 关联的局域确定性模型中，所放弃的测量独立性份额的精确最小值 $F_{\\min}(n)$ 满足\n\n$$\nF_{\\min}(n)=\\frac{R(n)}{2(R(n)+1)}=\\frac{1}{4s(n)},\\qquad F_{\\min}(n)s(n)=\\frac14.\n$$\n\n必须存在一个达到该值的忠实模型，且每个忠实模型的份额均不小于该值。",
+      "title": "忠实 GHZ–Mermin 模型测量依赖度的 Alai 阶梯猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-051346-82A2-AlaiGhzMerminStaircase",
+  "review_scope": {
+    "boundary_cases": "All-X is allowed and has full correlator +1. Two Y settings give −1 for the full correlator. The empty and full subsets have separate meanings, and the staircase starts with n=3 and n=4 at 1/3.",
+    "correspondence": {
+      "conclusion": "The goal states the three real identities and explicitly gives both a faithful attainment witness and the matching inequality for every faithful model.",
+      "correspondence": "Represent X and Y by Boolean settings, outcomes by Boolean sign bits, and party subsets by Finset. Finite sums and products implement the correlators. A finite nonempty pair range gives the maximum, and the attained infimum gives the minimum.",
+      "definitions": "Section II equations (1) and (2), Section III and Appendix A Lemmas 1 and 3 supply the even-Y contexts, local response tables, probability rows, faithful correlations and surrendered fraction.",
+      "hypotheses": "The guard is n≥3. Faithful means nonnegative normalized masses at every allowed setting, the prescribed full correlation and zero correlation for each nonempty proper subset.",
+      "reviewer": "site-review-K179PAFYhPyQO34mNOnj9sILC1i9KGpZTdFlib7amL4",
+      "scope": "The conjecture concerns the entire even-Y GHZ–Mermin family at each n≥3. The source certifies 3≤n≤13 and discusses the general deterministic-target and graph-state questions separately.",
+      "source_statement": "Alai’s arXiv:2608.00124v1 Section IX, Conjecture 1, equation (5) on PDF page 4 gives the exact minimum and both equivalent identities."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines the feasible family, distance and minimum explicitly. The external TrureTuring declaration is cited as a proof of the target and forms no premise of the target.",
+    "domains": "Lean uses natural numbers bounded below by three, Fin n for parties, even Boolean strings for settings, pairs of Boolean outputs per party and real masses. Distributions are indexed by the full setting type.",
+    "nonvacuity": "The pairwise distance range is finite and contains the all-X diagonal pair. The paper’s Theorem 5 supplies faithful feasible models for every admissible n, while the target demands a model attaining the infimum.",
+    "preparer": "site-publication-e5707f09ef25bd12a0ebfa7a9f93f86a8b41eeaf",
+    "reviewer": "site-review-K179PAFYhPyQO34mNOnj9sILC1i9KGpZTdFlib7amL4",
+    "source_sha256": "d6540ad1b5c5eb4eb9073e5edc895fd3e28ce9b015c0f49246af7c30f53b2c45",
+    "target_digest": "fc615c1ee5e003f20c1bb08d954599e7aded3d2dab3136161a5827296460a7f9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Aaron Alai"
+    ],
+    "locator": "Section IX, Conjecture 1 (Staircase), equation (5), PDF p. 4.",
+    "path": "README.md",
+    "prior_credit": "Alai certifies the exact values for 3 ≤ n ≤ 13 in Table I of arXiv:2608.00124v1. TrureTuring proves equation (5), attainment, and the lower bound for all n ≥ 3 in D5.S3.QuantumBounds.MerminMeasurementDependence.AlaiStaircase.result at 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+    "revision": "e5707f09ef25bd12a0ebfa7a9f93f86a8b41eeaf",
+    "sha256": "d6540ad1b5c5eb4eb9073e5edc895fd3e28ce9b015c0f49246af7c30f53b2c45"
+  },
+  "source_digest": "d6540ad1b5c5eb4eb9073e5edc895fd3e28ce9b015c0f49246af7c30f53b2c45",
+  "sources": {
+    "README.md": {
+      "sha256": "d6540ad1b5c5eb4eb9073e5edc895fd3e28ce9b015c0f49246af7c30f53b2c45"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- A Boolean setting string with an even number of Y measurements. -/\nabbrev AlaiGhzMermin.Setting (n : ℕ) :=\n  {x : Fin n → Bool // hammingDist x (fun _ => false) % 2 = 0}\n\n/-- A predetermined pair of X and Y outcomes for every party. -/\nabbrev AlaiGhzMermin.Strategy (n : ℕ) := Fin n → Bool × Bool\n\nnoncomputable def AlaiGhzMermin.boolSign (b : Bool) : ℝ := if b then -1 else 1\n\nnoncomputable def AlaiGhzMermin.target {n : ℕ} (x : AlaiGhzMermin.Setting n) : ℝ :=\n  AlaiGhzMermin.boolSign (decide ((hammingDist x.1 (fun _ => false) / 2) % 2 = 1))\n\ndef AlaiGhzMermin.responseBit {n : ℕ} (lambda : AlaiGhzMermin.Strategy n)\n    (x : AlaiGhzMermin.Setting n) (i : Fin n) : Bool :=\n  if x.1 i then (lambda i).2 else (lambda i).1\n\nnoncomputable def AlaiGhzMermin.response {n : ℕ} (lambda : AlaiGhzMermin.Strategy n)\n    (x : AlaiGhzMermin.Setting n) (I : Finset (Fin n)) : ℝ :=\n  ∏ i ∈ I, AlaiGhzMermin.boolSign (AlaiGhzMermin.responseBit lambda x i)\n\ndef AlaiGhzMermin.IsDensity {n : ℕ}\n    (rho : AlaiGhzMermin.Setting n → AlaiGhzMermin.Strategy n → ℝ) : Prop :=\n  (∀ x lambda, 0 ≤ rho x lambda) ∧ (∀ x, ∑ lambda, rho x lambda = 1)\n\nnoncomputable def AlaiGhzMermin.correlator {n : ℕ}\n    (rho : AlaiGhzMermin.Setting n → AlaiGhzMermin.Strategy n → ℝ)\n    (x : AlaiGhzMermin.Setting n) (I : Finset (Fin n)) : ℝ :=\n  ∑ lambda, rho x lambda * AlaiGhzMermin.response lambda x I\n\n/-- Full correlations match the GHZ signs and every nonempty proper marginal has zero correlation. -/\ndef AlaiGhzMermin.Faithful {n : ℕ}\n    (rho : AlaiGhzMermin.Setting n → AlaiGhzMermin.Strategy n → ℝ) : Prop :=\n  AlaiGhzMermin.IsDensity rho ∧\n  (∀ x, AlaiGhzMermin.correlator rho x Finset.univ = AlaiGhzMermin.target x) ∧\n  (∀ x I, I.Nonempty → I ≠ Finset.univ → AlaiGhzMermin.correlator rho x I = 0)\n\n/-- The largest pairwise L1 distance over the finite set of measurement settings. -/\nnoncomputable def AlaiGhzMermin.M {n : ℕ}\n    (rho : AlaiGhzMermin.Setting n → AlaiGhzMermin.Strategy n → ℝ) : ℝ :=\n  sSup (Set.range fun xy : AlaiGhzMermin.Setting n × AlaiGhzMermin.Setting n =>\n    ∑ lambda, |rho xy.1 lambda - rho xy.2 lambda|)\n\nnoncomputable def AlaiGhzMermin.F {n : ℕ}\n    (rho : AlaiGhzMermin.Setting n → AlaiGhzMermin.Strategy n → ℝ) : ℝ :=\n  AlaiGhzMermin.M rho / 2\n\ndef AlaiGhzMermin.ratio (n : ℕ) : ℕ := 2 ^ ((n - 1) / 2)\n\nnoncomputable def AlaiGhzMermin.classicalS (n : ℕ) : ℝ :=\n  ((AlaiGhzMermin.ratio n : ℝ) + 1) / (2 * (AlaiGhzMermin.ratio n : ℝ))\n\ndef AlaiGhzMermin.attainableF (n : ℕ) : Set ℝ :=\n  {z | ∃ rho : AlaiGhzMermin.Setting n → AlaiGhzMermin.Strategy n → ℝ,\n    AlaiGhzMermin.Faithful rho ∧ AlaiGhzMermin.F rho = z}\n\nnoncomputable def AlaiGhzMermin.Fmin (n : ℕ) : ℝ := sInf (AlaiGhzMermin.attainableF n)\n\n/-- Alai, arXiv:2608.00124v1, Conjecture 1, equation (5) on PDF page 4. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n →\n    AlaiGhzMermin.Fmin n = (AlaiGhzMermin.ratio n : ℝ) / (2 * ((AlaiGhzMermin.ratio n : ℝ) + 1)) ∧\n    AlaiGhzMermin.Fmin n = 1 / (4 * AlaiGhzMermin.classicalS n) ∧\n    AlaiGhzMermin.Fmin n * AlaiGhzMermin.classicalS n = 1 / 4 ∧\n    (∃ rho : AlaiGhzMermin.Setting n → AlaiGhzMermin.Strategy n → ℝ,\n      AlaiGhzMermin.Faithful rho ∧ AlaiGhzMermin.F rho = AlaiGhzMermin.Fmin n) ∧\n    (∀ rho : AlaiGhzMermin.Setting n → AlaiGhzMermin.Strategy n → ℝ,\n      AlaiGhzMermin.Faithful rho → AlaiGhzMermin.Fmin n ≤ AlaiGhzMermin.F rho)\n",
+    "state": "preparing",
+    "target_digest": "fc615c1ee5e003f20c1bb08d954599e7aded3d2dab3136161a5827296460a7f9"
+  },
+  "target_id": "proposition"
+}
