@@ -24,6 +24,30 @@
           "value": "阶梯公式精确给出在各方数下，局域确定性模型为再现 GHZ–Mermin 全关联及所有真子集的边缘统计，至少必须放弃多少测量独立性。"
         }
       },
+      "review": {
+        "boundary_cases": "All-X is allowed and has full correlator +1. Two Y settings give −1 for the full correlator. The empty and full subsets have separate meanings, and the staircase starts with n=3 and n=4 at 1/3.",
+        "correspondence": {
+          "conclusion": "The goal states the three real identities and explicitly gives both a faithful attainment witness and the matching inequality for every faithful model.",
+          "correspondence": "Represent X and Y by Boolean settings, outcomes by Boolean sign bits, and party subsets by Finset. Finite sums and products implement the correlators. A finite nonempty pair range gives the maximum, and the attained infimum gives the minimum.",
+          "definitions": "Section II equations (1) and (2), Section III and Appendix A Lemmas 1 and 3 supply the even-Y contexts, local response tables, probability rows, faithful correlations and surrendered fraction.",
+          "hypotheses": "The guard is n≥3. Faithful means nonnegative normalized masses at every allowed setting, the prescribed full correlation and zero correlation for each nonempty proper subset.",
+          "reviewer": "site-review-K179PAFYhPyQO34mNOnj9sILC1i9KGpZTdFlib7amL4",
+          "scope": "The conjecture concerns the entire even-Y GHZ–Mermin family at each n≥3. The source certifies 3≤n≤13 and discusses the general deterministic-target and graph-state questions separately.",
+          "source_statement": "Alai’s arXiv:2608.00124v1 Section IX, Conjecture 1, equation (5) on PDF page 4 gives the exact minimum and both equivalent identities."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the feasible family, distance and minimum explicitly. The external TrureTuring declaration is cited as a proof of the target and forms no premise of the target.",
+        "domains": "Lean uses natural numbers bounded below by three, Fin n for parties, even Boolean strings for settings, pairs of Boolean outputs per party and real masses. Distributions are indexed by the full setting type.",
+        "evidence": {
+          "audit_sha256": "689479a44835b68ce5bbae3d0f0f7f99c1d09425505d30b11e66879466b95705",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2cc7a0e539c143bd63177d8df849b9a21aa12a993bbd57a36cf3697fde99f52a"
+        },
+        "nonvacuity": "The pairwise distance range is finite and contains the all-X diagonal pair. The paper’s Theorem 5 supplies faithful feasible models for every admissible n, while the target demands a model attaining the infimum.",
+        "preparer": "site-publication-e5707f09ef25bd12a0ebfa7a9f93f86a8b41eeaf",
+        "reviewer": "site-review-K179PAFYhPyQO34mNOnj9sILC1i9KGpZTdFlib7amL4",
+        "source_sha256": "d6540ad1b5c5eb4eb9073e5edc895fd3e28ce9b015c0f49246af7c30f53b2c45",
+        "target_digest": "fc615c1ee5e003f20c1bb08d954599e7aded3d2dab3136161a5827296460a7f9"
+      },
       "source": {
         "authors": [
           "Aaron Alai"
@@ -34,7 +58,7 @@
         "revision": "e5707f09ef25bd12a0ebfa7a9f93f86a8b41eeaf",
         "sha256": "d6540ad1b5c5eb4eb9073e5edc895fd3e28ce9b015c0f49246af7c30f53b2c45"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fc615c1ee5e003f20c1bb08d954599e7aded3d2dab3136161a5827296460a7f9"
     }
   }
