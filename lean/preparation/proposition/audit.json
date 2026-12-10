@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both n=3 and n=4 give R=2 and s=3/4. Neither count is discarded by the universal guard.",
+      "clause": "party-count-and-constants",
+      "conclusion": "The parameter R is the power of two specified in Section IX and the parameter s is the given fraction (R+1)/(2R).",
+      "definitions": "Natural subtraction and division in ratio implement floor of (n−1)/2 on this domain, and classicalS casts R to the reals before division.",
+      "dependencies": "The target uses the conjecture’s explicit expression for s. Computing maximum satisfiability independently is outside this equation’s proof obligation.",
+      "hypotheses": "The only restriction on n is 3 ≤ n, with no condition on its parity and no bound on its size.",
+      "nonvacuity": "The count domain contains three parties, and R is a positive power of two, so both 2R and R+1 are positive.",
+      "quantifiers": "Section II and Conjecture 1 range over every integer party count at least three, exactly the natural numbers satisfying 3 ≤ n.",
+      "scope_and_credit": "The constants come from Alai’s v1 Section IX, and Section II supplies the starting party count for this family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-X string is admitted. The all-Y string is admitted at even n and excluded at odd n by the same parity test.",
+      "clause": "settings-and-strategies",
+      "conclusion": "The unrestricted function type Fin n → Bool × Bool gives exactly 4^n choices, and response multiplies the selected signs on the specified subset.",
+      "definitions": "In Fin n → Bool, false encodes X and true encodes Y. Distance from all false counts Y entries and the subtype requires residue zero modulo two.",
+      "dependencies": "The encoding uses Boolean products, Hamming distance and finite products. Indexing by Fin n is simply the zero-based relabeling of the source’s [n].",
+      "hypotheses": "Each party’s table entry is a pair of sign bits. responseBit reads only the party’s own setting and its own pair of predetermined outputs.",
+      "nonvacuity": "The all-false setting and the constant pair of false bits witness that the two finite types each have an element.",
+      "quantifiers": "For each n in scope, the setting subtype includes every even-weight string, and the strategy type includes every table of two answers per party.",
+      "scope_and_credit": "Section II specifies the full even-Y scenario, and Appendix A Lemma 1 supplies the product of local deterministic answers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero masses are permitted. A row with every entry zero is excluded by its normalization equation.",
+      "clause": "conditional-probabilities",
+      "conclusion": "The two conjuncts of IsDensity enforce exactly nonnegative entries and a total mass of one for every setting.",
+      "definitions": "A model is a real-valued function on the setting and strategy types. IsDensity interprets its rows as probability masses.",
+      "dependencies": "The sum is the finite sum over the entire strategy type rather than a restriction to positive-weight strategies.",
+      "hypotheses": "Setting dependence of the distribution is allowed. Locality is in the preassigned responses, with no equal-density condition across settings.",
+      "nonvacuity": "The strategy type is finite and nonempty. For each x a point mass is a normalized row, with faithfulness conditions handled separately.",
+      "quantifiers": "Nonnegativity applies to every allowed x and every strategy λ, and normalization applies separately to every allowed x.",
+      "scope_and_credit": "The conditional density is defined in Alai’s Section II, and Section III spells out nonnegativity and normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-X setting gives +1 and any setting with exactly two Y choices gives −1, so the branch signs are fixed concretely.",
+      "clause": "full-ghz-correlator",
+      "conclusion": "Faithful forces the real full correlator to equal +1 at Y count zero modulo four and −1 at count two modulo four.",
+      "definitions": "correlator weights the product of selected outcomes by the setting’s mass on λ. Finset.univ makes that product run over all parties.",
+      "dependencies": "The equality uses IsDensity, target and correlator. The scope retains the original strategy-indexed distributions from Section II.",
+      "hypotheses": "The setting has even Y count w. The sign bit checks whether w/2 is odd, exactly the negative branch of equation (1).",
+      "nonvacuity": "Both sign branches occur already at n=3. The paper’s Theorem 5 also gives a feasible faithful model at each n in scope.",
+      "quantifiers": "The full correlation equality is imposed at every allowed setting independently and sums over every deterministic response table.",
+      "scope_and_credit": "Alai’s equation (1) sets the sign convention. The weighted product interpretation is spelled out by the probability model and Appendix A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty product has expectation one by normalization, and the whole-party product is instead governed by the GHZ sign.",
+      "clause": "proper-subset-correlators",
+      "conclusion": "Every corresponding proper-subset correlator is exactly zero. All these constraints are included in the feasible model predicate.",
+      "definitions": "On I the same weighted response product sums over all λ, with multiplication restricted to parties indexed by I.",
+      "dependencies": "This part of Faithful reuses the unmodified probability rows and weighted correlator, without introducing any symmetry hypothesis.",
+      "hypotheses": "Both I.Nonempty and I ≠ Finset.univ are required, matching the nonempty proper subsets in the paper’s Appendix A Lemma 3.",
+      "nonvacuity": "Singletons are proper when n≥3, so the marginal equations impose genuine conditions even at the first admissible party count.",
+      "quantifiers": "The Lean quantifiers range over every allowed x and every finite subset of the n parties, including all choices of the other parties’ settings.",
+      "scope_and_credit": "Alai’s Section II and Appendix A Lemma 3 describe these marginal constraints. The target stays on the full strategy space.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal settings contribute zero. Swapping a pair preserves the value, so allowing both orders does not change the maximum.",
+      "clause": "surrendered-fraction",
+      "conclusion": "The nonempty finite range of pairwise distances realizes its supremum as the maximum in the displayed objective.",
+      "definitions": "The finite sum of absolute mass differences gives the L1 distance, and division by two gives the surrendered fraction.",
+      "dependencies": "This objective is the finite variational distance in Section II equation (2). The definition uses absolute values before summation.",
+      "hypotheses": "Both distributions in each pair are rows of the same model, so the comparison is across settings with no fixed reference row.",
+      "nonvacuity": "The setting type contains the all-X string, which supplies a pair in the range, and normalization bounds every distance by two.",
+      "quantifiers": "The objective takes a maximum over every pair of allowed settings and a sum over every deterministic strategy for each pair.",
+      "scope_and_credit": "Alai follows Hall’s variational measure and sets F=M/2. In the 2011 discussion Hall’s F denotes the retained fraction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=3 and n=4 the expressions give 1/3. The table’s upper endpoint n=13 is a boundary of the paper’s certification only.",
+      "clause": "staircase-equalities",
+      "conclusion": "Lean has three conjuncts, for R/(2(R+1)), 1/(4s), and the product Fmin·s=1/4, matching equation (5) term for term.",
+      "definitions": "attainableF collects the objective values of faithful models, and Fmin denotes its infimum. The adjacent clauses force attainment and a lower bound.",
+      "dependencies": "The three equations use ratio, classicalS and the faithful-model value set. Their exact real values do not depend on an LP tolerance.",
+      "hypotheses": "The definition of the value set requires Faithful, which includes density and both kinds of correlator. No restriction to constructions is imposed.",
+      "nonvacuity": "The attainment clause supplies a member of attainableF, and nonnegative objective values bound the set below. The denominators are positive.",
+      "quantifiers": "For every n≥3 all three equations hold for the same Fmin n over the full family of faithful models.",
+      "scope_and_credit": "Alai stated equation (5) as Conjecture 1 and certified the eleven cases through n=13 in Sections V and XI and Table I.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Attainment is required at both odd and even party counts in the same guard, including the initial count n=3.",
+      "clause": "attainment",
+      "conclusion": "The value is attained by a faithful model. This realizes the exact minimum stated by the paper as a feasible optimum.",
+      "definitions": "The witness is a model ρ with Faithful ρ and objective F ρ equal to the specified Fmin n.",
+      "dependencies": "The witness shares the same F, Fmin and Faithful definitions as the numerical equations and universal lower bound.",
+      "hypotheses": "The existence clause asks the witness to satisfy every density, full-correlation and proper-subset condition simultaneously.",
+      "nonvacuity": "The explicit witness makes the attainable set nonempty and rules out an accidental value of the real infimum of an empty set.",
+      "quantifiers": "For each n≥3 an existential quantifier binds an entire density family on all allowed settings and strategies.",
+      "scope_and_credit": "Sections II and V describe minima of the faithful objective. The pinned TrureTuring theorem supplies witnesses at every admissible count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is permitted for an optimizer, and the lower bound applies to models of any objective value that satisfy Faithful.",
+      "clause": "universal-lower-bound",
+      "conclusion": "The direction is Fmin n ≤ F ρ. Together with attainment this establishes a global minimum for the named feasible family.",
+      "definitions": "The inequality compares the common minimum to the same surrendered-fraction objective evaluated on an arbitrary model.",
+      "dependencies": "The lower bound depends on the same faithful feasible set and exact objective as the attainment clause and the three equations.",
+      "hypotheses": "Faithful is the sole premise on the quantified model and contains exactly the density and correlation requirements.",
+      "nonvacuity": "The adjacent existential obligation supplies an optimizer. Thus the quantified comparison is part of an inhabited optimization problem.",
+      "quantifiers": "For each n≥3, the final quantified statement ranges over every real density family, with the implication restricted to faithful ones.",
+      "scope_and_credit": "Conjecture 1 concerns the optimum on full GHZ–Mermin settings. Section VIII’s broader overlap and frustration questions have their own scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2cc7a0e539c143bd63177d8df849b9a21aa12a993bbd57a36cf3697fde99f52a",
+  "repository": "lean4human/L4H-20261210-051346-82A2-AlaiGhzMerminStaircase",
+  "reviewer_operation": "site-review-K179PAFYhPyQO34mNOnj9sILC1i9KGpZTdFlib7amL4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section IX equation (5) fixes the three equalities for the minimum defined in Section II. Section II equations (1) and (2), Section III and Appendix A Lemmas 1 and 3 resolve the setting, strategy, mass and correlator quantifiers. The audit matches the unbounded n≥3 guard, every domain and model constraint, the maximum L1 objective with the factor one half, the real expressions, an optimizer and the lower bound for every faithful model. The paper’s exact finite certification and the pinned later formal proof are credited separately.",
+  "source_digest": "d6540ad1b5c5eb4eb9073e5edc895fd3e28ce9b015c0f49246af7c30f53b2c45",
+  "target_id": "proposition"
+}
